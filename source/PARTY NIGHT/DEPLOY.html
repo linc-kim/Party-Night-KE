@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Party Night v2 — Deploy Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0f;color:#fff;font-family:'Inter',sans-serif;max-width:640px;margin:0 auto;padding:24px 20px 80px}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:30px;margin-bottom:6px}
+.sub{font-size:13px;color:rgba(255,255,255,.35);margin-bottom:32px;line-height:1.5}
+.progress{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-bottom:32px}
+.pf{height:100%;background:#ff2d6b;border-radius:3px;width:0%;transition:width .5s}
+.step{background:#12121a;border:1.5px solid rgba(255,255,255,.07);border-radius:14px;padding:18px;margin-bottom:10px;cursor:pointer;transition:border-color .2s}
+.step.done{border-color:rgba(57,255,20,.2);background:rgba(57,255,20,.03)}
+.step-hdr{display:flex;align-items:center;gap:12px}
+.chk{width:26px;height:26px;border-radius:7px;border:2px solid rgba(255,255,255,.18);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.done .chk{background:#39ff14;border-color:#39ff14;color:#000;font-weight:900}
+.emoji{font-size:22px;flex-shrink:0}
+.label{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.done .label{color:rgba(255,255,255,.4)}
+.body{display:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+.active .body{display:block}
+.desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:10px}
+.desc strong{color:#fff}
+.code{background:#080810;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px 16px;font-family:monospace;font-size:13px;line-height:2;color:rgba(255,255,255,.6);margin:10px 0;position:relative}
+.code .y{color:#ffd60a}.code .g{color:#39ff14}.code .d{color:rgba(255,255,255,.25)}
+.cp{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;font-family:'Inter',sans-serif}
+.info{border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6;margin:8px 0}
+.blue{background:rgba(76,201,240,.07);border:1px solid rgba(76,201,240,.2);color:rgba(76,201,240,.8)}
+.green{background:rgba(57,255,20,.07);border:1px solid rgba(57,255,20,.2);color:rgba(57,255,20,.8)}
+.yellow{background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.2);color:rgba(255,214,10,.75)}
+.next{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:11px;background:#ff2d6b;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;letter-spacing:.04em;margin-top:12px;box-shadow:0 4px 20px rgba(255,45,107,.35)}
+.section-hdr{font-size:10px;font-weight:600;color:rgba(255,255,255,.28);letter-spacing:.12em;text-transform:uppercase;margin:28px 0 12px;display:flex;align-items:center;gap:8px}
+.section-hdr::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07)}
+.celebrate{display:none;text-align:center;padding:36px 24px;background:#12121a;border:1px solid rgba(57,255,20,.25);border-radius:16px;margin-top:28px}
+.celebrate.show{display:block}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+td,th{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+th{font-size:10px;color:rgba(255,255,255,.28);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+a{color:#4cc9f0;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:36px">🚀</span><h1>Deploy Party Night v2</h1></div>
+<p class="sub">Updated with motion charades, infinite cards, Kenya 50 team game, themes &amp; splash screen.<br>Tick each step when done — takes under 10 minutes total.</p>
+<div class="progress"><div class="pf" id="pf"></div></div>
+
+<div class="section-hdr">One-time setup</div>
+
+<div class="step" id="s1" onclick="act('s1')">
+<div class="step-hdr"><div class="chk" id="c1"></div><span class="emoji">💻</span><span class="label">Install Node.js (skip if already done)</span></div>
+<div class="body">
+<p class="desc">Go to <a href="https://nodejs.org" target="_blank">nodejs.org</a> → click the green <strong>LTS</strong> button → download &amp; install like any app.</p>
+<div class="info yellow">✅ Already have it? Run <code style="background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px;font-size:11px">node --version</code> to confirm.</div>
+<button class="next" onclick="done('s1');event.stopPropagation()">✓ Node.js ready</button>
+</div></div>
+
+<div class="step" id="s2" onclick="act('s2')">
+<div class="step-hdr"><div class="chk" id="c2"></div><span class="emoji">📂</span><span class="label">Unzip party-night-v2.zip</span></div>
+<div class="body">
+<div class="info blue"><strong>Mac:</strong> Double-click the zip &nbsp;|&nbsp; <strong>Windows:</strong> Right-click → Extract All</div>
+<p class="desc" style="margin-top:8px">You'll get a folder called <strong>party-night-v2</strong>. Move it anywhere — your Desktop is fine.</p>
+<button class="next" onclick="done('s2');event.stopPropagation()">✓ Unzipped</button>
+</div></div>
+
+<div class="step" id="s3" onclick="act('s3')">
+<div class="step-hdr"><div class="chk" id="c3"></div><span class="emoji">🖥️</span><span class="label">Open the folder in Terminal</span></div>
+<div class="body">
+<div class="info blue"><strong>Mac:</strong> Right-click the party-night-v2 folder → "New Terminal at Folder"<br><strong>Windows:</strong> Open the folder → click address bar → type <code style="background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px">cmd</code> → Enter</div>
+<button class="next" onclick="done('s3');event.stopPropagation()">✓ Terminal open</button>
+</div></div>
+
+<div class="section-hdr">Build</div>
+
+<div class="step" id="s4" onclick="act('s4')">
+<div class="step-hdr"><div class="chk" id="c4"></div><span class="emoji">🎨</span><span class="label">Add your logo SVG</span></div>
+<div class="body">
+<div class="info blue">Copy <strong>logo_icon_512.svg</strong> into:<br>📁 party-night-v2 → public → icons → paste here</div>
+<div class="info green">File must be named exactly: <strong>logo_icon_512.svg</strong></div>
+<button class="next" onclick="done('s4');event.stopPropagation()">✓ Logo added</button>
+</div></div>
+
+<div class="step" id="s5" onclick="act('s5')">
+<div class="step-hdr"><div class="chk" id="c5"></div><span class="emoji">📦</span><span class="label">Install packages</span></div>
+<div class="body">
+<div class="code" id="cd5"><span class="y">$</span> npm install<br><span class="d"># ~2 minutes. Lots of text is normal.</span><button class="cp" onclick="copy('cd5',this)">Copy</button></div>
+<div class="info yellow">⏳ Wait until you see the folder path again before moving on.</div>
+<button class="next" onclick="done('s5');event.stopPropagation()">✓ npm install done</button>
+</div></div>
+
+<div class="step" id="s6" onclick="act('s6')">
+<div class="step-hdr"><div class="chk" id="c6"></div><span class="emoji">🖼️</span><span class="label">Generate icons &amp; splash screens</span></div>
+<div class="body">
+<div class="code" id="cd6"><span class="y">$</span> npm run build:icons<br><span class="d"># ~15 seconds. Creates all PNG sizes.</span><button class="cp" onclick="copy('cd6',this)">Copy</button></div>
+<div class="info green">Done when you see: <strong>✅ All assets generated!</strong></div>
+<button class="next" onclick="done('s6');event.stopPropagation()">✓ Icons generated</button>
+</div></div>
+
+<div class="step" id="s7" onclick="act('s7')">
+<div class="step-hdr"><div class="chk" id="c7"></div><span class="emoji">🏗️</span><span class="label">Build the app</span></div>
+<div class="body">
+<div class="code" id="cd7"><span class="y">$</span> npm run build<br><span class="d"># ~30 seconds. Creates the dist/ folder.</span><button class="cp" onclick="copy('cd7',this)">Copy</button></div>
+<div class="info green">A new <strong>dist/</strong> folder appears. That's your app, ready to deploy.</div>
+<button class="next" onclick="done('s7');event.stopPropagation()">✓ Build complete</button>
+</div></div>
+
+<div class="section-hdr">Deploy (free, 20 seconds)</div>
+
+<div class="step" id="s8" onclick="act('s8')">
+<div class="step-hdr"><div class="chk" id="c8"></div><span class="emoji">🌐</span><span class="label">Drag dist/ to Netlify</span></div>
+<div class="body">
+<div style="display:flex;flex-direction:column;gap:9px;margin:10px 0">
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px"><span style="font-size:20px;flex-shrink:0">1️⃣</span><div><strong style="font-size:13px">Go to <a href="https://netlify.com/drop" target="_blank">netlify.com/drop</a></strong><div style="font-size:12px;color:rgba(255,255,255,.38)">No account needed</div></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px"><span style="font-size:20px;flex-shrink:0">2️⃣</span><div><strong style="font-size:13px">Drag the <span style="color:#4cc9f0">dist</span> folder onto the page</strong><div style="font-size:12px;color:rgba(255,255,255,.38)">The whole dist/ folder — not what's inside it</div></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px"><span style="font-size:20px;flex-shrink:0">3️⃣</span><div><strong style="font-size:13px">Wait 20 seconds → get your link 🎉</strong><div style="font-size:12px;color:rgba(255,255,255,.38)">e.g. amazing-hamster-123.netlify.app</div></div></div>
+</div>
+<div class="info green">Your app is live with free HTTPS. Share the link with anyone!</div>
+<button class="next" onclick="done('s8');event.stopPropagation()">✓ App is live!</button>
+</div></div>
+
+<div class="step" id="s9" onclick="act('s9')">
+<div class="step-hdr"><div class="chk" id="c9"></div><span class="emoji">📱</span><span class="label">Install on your phone</span></div>
+<div class="body">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
+<div style="padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px"><div style="font-size:20px;margin-bottom:8px">🤖 Android</div><div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.7">Open in <strong style="color:#fff">Chrome</strong><br>Tap ⋮ menu<br>Add to Home Screen<br>Tap Install ✅</div></div>
+<div style="padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px"><div style="font-size:20px;margin-bottom:8px">🍎 iPhone</div><div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.7">Open in <strong style="color:#fff">Safari</strong><br>Tap Share 📤<br>Add to Home Screen<br>Tap Add ✅</div></div>
+</div>
+<div class="info yellow">⚠️ iPhone: must use Safari. Chrome on iOS cannot install PWAs.</div>
+<button class="next" onclick="done('s9');event.stopPropagation()">✓ Installed!</button>
+</div></div>
+
+<div class="celebrate" id="cel">
+<div style="font-size:64px;margin-bottom:14px">🎉</div>
+<div style="font-family:'Syne',sans-serif;font-weight:800;font-size:26px;margin-bottom:6px">Party Night v2 is LIVE!</div>
+<div style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px;line-height:1.6">New features unlocked:<br>Motion Charades · Infinite Cards · Kenya 50 · Themes · Splash</div>
+<div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center">
+<span style="background:rgba(0,245,212,.1);border:1px solid rgba(0,245,212,.25);color:#00f5d4;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700">✓ PWA Installed</span>
+<span style="background:rgba(57,255,20,.1);border:1px solid rgba(57,255,20,.25);color:#39ff14;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700">✓ Works Offline</span>
+<span style="background:rgba(255,45,107,.1);border:1px solid rgba(255,45,107,.25);color:#ff2d6b;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700">✓ 11 Games</span>
+<span style="background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.25);color:#ffd60a;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700">🇰🇪 Made for Kenya</span>
+</div>
+</div>
+
+<div style="margin-top:36px">
+<div class="section-hdr">Troubleshooting</div>
+<table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td style="color:rgba(255,107,53,.8)">"npm: command not found"</td><td>Install Node.js first (Step 1)</td></tr>
+<tr><td style="color:rgba(255,107,53,.8)">"logo_icon_512.svg not found"</td><td>Copy SVG to public/icons/ (Step 4)</td></tr>
+<tr><td style="color:rgba(255,107,53,.8)">Build fails</td><td>Run npm install again, then npm run build</td></tr>
+<tr><td style="color:rgba(255,107,53,.8)">Blank page after deploy</td><td>Check dist/_redirects exists</td></tr>
+<tr><td style="color:rgba(255,107,53,.8)">iPhone won't install</td><td>Must use Safari, not Chrome</td></tr>
+<tr><td style="color:rgba(255,107,53,.8)">Motion controls not working</td><td>Charades permission prompt — tap Allow on iOS</td></tr>
+</table></div>
+
+<script>
+const N=9;let checked=new Set()
+function act(id){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));if(!checked.has(id))document.getElementById(id).classList.add('active')}
+function done(id){checked.add(id);const s=document.getElementById(id);s.classList.add('done');s.classList.remove('active');document.getElementById('c'+id.replace('s','')).textContent='✓';const n=checked.size;document.getElementById('pf').style.width=(n/N*100)+'%';if(n>=N){document.getElementById('cel').classList.add('show');document.getElementById('cel').scrollIntoView({behavior:'smooth'})}const ni='s'+(parseInt(id.replace('s',''))+1);if(document.getElementById(ni)&&!checked.has(ni))setTimeout(()=>act(ni),300)}
+function copy(id,btn){const el=document.getElementById(id);const t=el.innerText.split('\n')[0].replace(/^\$ /,'');navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied!';btn.style.color='#39ff14';setTimeout(()=>{btn.textContent='Copy';btn.style.color=''},2000)})}
+setTimeout(()=>act('s1'),200)
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- ── Viewport ─────────────────────────────────────────────────────────── -->
+  <!-- viewport-fit=cover lets content extend behind iPhone notch / Dynamic Island.
+       user-scalable=no + maximum-scale=1 locks zoom (prevents pinch-to-zoom
+       shifting the layout). interactive-widget=resizes-content tells Android
+       Chrome to shrink the layout box when the keyboard opens rather than
+       scrolling the page — keeps the UI locked in place. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+
+  <!-- ── Primary meta ─────────────────────────────────────────────────────── -->
+  <title>Party Night — 13 Party Games, One Phone</title>
+  <meta name="description" content="The ultimate party game app for Kenya. Truth or Dare, Charades, Mafia, Would You Rather, and 8 more. Play offline. No account needed." />
+  <meta name="keywords" content="party games, kenya, truth or dare, charades, mafia, would you rather, party app, kenya games" />
+  <meta name="author" content="Party Night" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- ── Theme colours ────────────────────────────────────────────────────── -->
+  <!-- Android Chrome + Edge address bar -->
+  <meta name="theme-color" content="#ff2d6b" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ff2d6b" media="(prefers-color-scheme: light)" />
+
+  <!-- ── Favicon ──────────────────────────────────────────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href="/icons/logo_icon_512.svg" />
+  <link rel="icon" type="image/png" sizes="32x32"  href="/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="16x16"  href="/icons/icon-72.png" />
+  <link rel="shortcut icon" href="/icons/icon-192.png" />
+
+  <!-- ── PWA Manifest ─────────────────────────────────────────────────────── -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <!-- ── iOS / Safari PWA tags ────────────────────────────────────────────── -->
+  <!-- Enables "Add to Home Screen" behaviour on iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <!-- 'black-translucent' lets content extend behind the status bar -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PartyNight" />
+
+  <!-- Apple touch icons (iOS home screen icon at various sizes) -->
+  <link rel="apple-touch-icon"                      href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="57x57"        href="/icons/icon-96.png" />
+  <link rel="apple-touch-icon" sizes="72x72"        href="/icons/icon-72.png" />
+  <link rel="apple-touch-icon" sizes="76x76"        href="/icons/icon-96.png" />
+  <link rel="apple-touch-icon" sizes="114x114"      href="/icons/icon-128.png" />
+  <link rel="apple-touch-icon" sizes="120x120"      href="/icons/icon-128.png" />
+  <link rel="apple-touch-icon" sizes="144x144"      href="/icons/icon-144.png" />
+  <link rel="apple-touch-icon" sizes="152x152"      href="/icons/icon-152.png" />
+  <link rel="apple-touch-icon" sizes="167x167"      href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180"      href="/icons/icon-192.png" />
+
+  <!--
+    iOS Splash Screens
+    These show while the app is loading after being launched from the home screen.
+    Generate using: https://progressier.com/pwa-screenshots-and-previews
+    or the generate-splashes.js script included in scripts/
+
+    Portrait orientations only (landscape is uncommon for party apps).
+  -->
+  <!-- iPhone SE (1st / 2nd gen) — 640×1136 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)"
+    href="/splash/splash-640x1136.png" />
+  <!-- iPhone 6/7/8 — 750×1334 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)"
+    href="/splash/splash-750x1334.png" />
+  <!-- iPhone 6/7/8 Plus — 1242×2208 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)"
+    href="/splash/splash-1242x2208.png" />
+  <!-- iPhone X / XS / 11 Pro — 1125×2436 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)"
+    href="/splash/splash-1125x2436.png" />
+  <!-- iPhone XR / 11 — 828×1792 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)"
+    href="/splash/splash-828x1792.png" />
+  <!-- iPhone XS Max / 11 Pro Max — 1242×2688 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)"
+    href="/splash/splash-1242x2688.png" />
+  <!-- iPhone 12/13/14 — 1170×2532 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)"
+    href="/splash/splash-1170x2532.png" />
+  <!-- iPhone 12/13/14 Pro Max — 1284×2778 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)"
+    href="/splash/splash-1284x2778.png" />
+  <!-- iPhone 14 Pro — 1179×2556 (Dynamic Island) -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)"
+    href="/splash/splash-1179x2556.png" />
+  <!-- iPhone 14 Pro Max — 1290×2796 -->
+  <link rel="apple-touch-startup-image"
+    media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)"
+    href="/splash/splash-1290x2796.png" />
+
+  <!-- ── Android / Chrome ─────────────────────────────────────────────────── -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- Disables phone number auto-detection (avoids underlining) -->
+  <meta name="format-detection" content="telephone=no" />
+  <!-- MS Tiles (Windows phone / Edge) -->
+  <meta name="msapplication-TileColor" content="#0a0a0f" />
+  <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
+  <meta name="msapplication-config" content="none" />
+
+  <!-- ── Open Graph / Social sharing ─────────────────────────────────────── -->
+  <!-- When you share the link on WhatsApp/Twitter/iMessage, this is what appears -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://partynight.app/" />
+  <meta property="og:title"       content="Party Night — 13 Games, One Phone" />
+  <meta property="og:description" content="Truth or Dare, Charades, Mafia, Naughty Naughty and 8 more. The ultimate party game app for Kenya. Free, offline, no account." />
+  <meta property="og:image"       content="https://partynight.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale"      content="en_KE" />
+  <meta property="og:site_name"   content="Party Night" />
+
+  <!-- ── Twitter Card ─────────────────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:url"         content="https://partynight.app/" />
+  <meta name="twitter:title"       content="Party Night — 13 Games, One Phone" />
+  <meta name="twitter:description" content="The ultimate party game app for Kenya. Play offline. Free." />
+  <meta name="twitter:image"       content="https://partynight.app/og-image.png" />
+
+  <!-- ── Fonts — preconnect for faster load ───────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ── Critical inline styles ───────────────────────────────────────────── -->
+  <!-- Prevents white flash before React mounts -->
+  <style>
+    html, body, #root {
+      margin: 0; padding: 0;
+      background: #0a0a0f;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* ── Viewport lock ── */
+      /* Fixed positioning pins the layout to the screen so finger drags
+         and iOS Safari's elastic overscroll can never move the page. */
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%;
+      height: 100%;
+      /* Fallback for browsers without dvh */
+      height: 100vh;
+      height: 100dvh;
+
+      /* Kill ALL scroll and overscroll on the shell */
+      overflow: hidden;
+      overscroll-behavior: none;
+
+      /* Prevent pull-to-refresh on Android Chrome */
+      overscroll-behavior-y: contain;
+
+      /* Prevent iOS long-press callout / text selection on UI */
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+
+      /* Disable touch scroll/pan — individual scrollable containers
+         opt back in with touch-action: pan-y */
+      touch-action: none;
+    }
+
+    /* #root is the React mount point — it must scroll internally
+       for pages that need it, so we restore overflow here and let
+       each page/component control its own scroll behaviour. */
+    #root {
+      position: fixed;
+      overflow: hidden; /* still locked — inner containers scroll */
+      /* Safe-area top padding pushed here so the React tree sees it */
+      padding-top: env(safe-area-inset-top);
+    }
+
+    /* App loading skeleton — shown until React hydrates */
+    #app-loading {
+      position: fixed; inset: 0;
+      background: #0a0a0f;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 20px; z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+    #app-loading.hidden { opacity: 0; pointer-events: none; }
+
+    .loading-icon {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff2d6b20, #9b5de520);
+      border: 1px solid rgba(255,45,107,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+      animation: loadPulse 1.5s ease-in-out infinite;
+    }
+    .loading-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px; font-weight: 800;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    @keyframes loadPulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50%       { transform: scale(1.04); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- App loading skeleton (hidden once React mounts) -->
+  <div id="app-loading">
+    <div class="loading-icon">🎉</div>
+    <span class="loading-text">Party Night</span>
+  </div>
+
+  <!-- React root -->
+  <div id="root"></div>
+
+  <!-- Hide the loading skeleton once JS executes -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // React usually mounts synchronously on DOMContentLoaded;
+      // give it a brief moment then fade out the skeleton
+      requestAnimationFrame(() => {
+        const loader = document.getElementById('app-loading')
+        if (loader) {
+          loader.classList.add('hidden')
+          setTimeout(() => loader.remove(), 350)
+        }
+      })
+    })
+  </script>
+
+  <!-- Vite entry point -->
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

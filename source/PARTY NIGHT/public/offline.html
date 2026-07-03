@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Party Night — You're Offline</title>
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="icon" type="image/svg+xml" href="/icons/logo_icon_512.svg" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0f;
+      color: #fff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      padding-top: calc(32px + env(safe-area-inset-top));
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.2; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 320px;
+    }
+
+    .icon-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: rgba(155,93,229,0.12);
+      border: 1px solid rgba(155,93,229,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      margin: 0 auto 24px;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(155,93,229,0); }
+      50%       { transform: scale(1.04); box-shadow: 0 0 24px rgba(155,93,229,0.3); }
+    }
+
+    h1 {
+      font-family: 'Syne', -apple-system, sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap');
+
+    .subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    /* Feature cards — things that still work offline */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.4;
+    }
+
+    .feature-text strong {
+      color: rgba(255,255,255,0.9);
+      display: block;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    /* Retry button */
+    .retry-btn {
+      width: 100%;
+      height: 56px;
+      border-radius: 14px;
+      background: #9b5de5;
+      border: none;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 24px rgba(155,93,229,0.4);
+      transition: transform 0.12s ease, opacity 0.12s;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .retry-btn:active { transform: scale(0.97); }
+
+    .home-link {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px;
+    }
+
+    .home-link:hover { color: rgba(255,255,255,0.6); }
+
+    /* Online detection indicator */
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+
+    .status-dot.offline {
+      background: rgba(255,107,53,0.1);
+      border: 1px solid rgba(255,107,53,0.3);
+      color: rgba(255,107,53,0.8);
+    }
+
+    .status-dot.online {
+      background: rgba(57,255,20,0.1);
+      border: 1px solid rgba(57,255,20,0.3);
+      color: rgba(57,255,20,0.8);
+    }
+
+    .status-dot::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particle background -->
+  <div class="particles" id="particles"></div>
+
+  <div class="content">
+    <!-- Status indicator -->
+    <div class="status-dot offline" id="status-dot">NO NETWORK</div>
+
+    <!-- Icon -->
+    <div class="icon-wrap">📵</div>
+
+    <h1>You're Offline</h1>
+    <p class="subtitle">
+      No internet connection right now. But most of Party Night works without it — your games are cached and ready.
+    </p>
+
+    <!-- What still works -->
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">🎮</span>
+        <div class="feature-text">
+          <strong>All 11 games still work</strong>
+          Cards, charades, mafia — everything plays offline
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🃏</span>
+        <div class="feature-text">
+          <strong>Full card decks available</strong>
+          All 500+ cards are stored locally on your device
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">👥</span>
+        <div class="feature-text">
+          <strong>Player setup works</strong>
+          Add names, pick settings, and play
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <button class="retry-btn" onclick="retry()" id="retry-btn">
+      <span id="retry-icon">🔄</span>
+      <span id="retry-text">TRY AGAIN</span>
+    </button>
+    <a class="home-link" href="/">← Back to home screen</a>
+  </div>
+
+  <script>
+    // ── Particle animation ─────────────────────────────────────────────────
+    const COLORS = ['#ff2d6b', '#00f5d4', '#9b5de5', '#ffd60a', '#ff6b35']
+    const container = document.getElementById('particles')
+
+    for (let i = 0; i < 20; i++) {
+      const dot = document.createElement('div')
+      dot.className = 'particle'
+      const size = Math.random() * 4 + 2
+      dot.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        background: ${COLORS[Math.floor(Math.random() * COLORS.length)]};
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 8 + 6}s;
+        animation-delay: ${Math.random() * 8}s;
+      `
+      container.appendChild(dot)
+    }
+
+    // ── Network status ────────────────────────────────────────────────────
+    const statusDot = document.getElementById('status-dot')
+
+    function updateStatus() {
+      if (navigator.onLine) {
+        statusDot.className = 'status-dot online'
+        statusDot.textContent = 'BACK ONLINE'
+      } else {
+        statusDot.className = 'status-dot offline'
+        statusDot.textContent = 'NO NETWORK'
+      }
+    }
+
+    window.addEventListener('online',  updateStatus)
+    window.addEventListener('offline', updateStatus)
+    updateStatus()
+
+    // ── Retry ─────────────────────────────────────────────────────────────
+    let retrying = false
+
+    function retry() {
+      if (retrying) return
+      retrying = true
+
+      const btn  = document.getElementById('retry-btn')
+      const icon = document.getElementById('retry-icon')
+      const text = document.getElementById('retry-text')
+
+      icon.style.animation = 'spin 0.6s linear infinite'
+      const spinStyle = document.createElement('style')
+      spinStyle.textContent = '@keyframes spin{to{transform:rotate(360deg)}}'
+      document.head.appendChild(spinStyle)
+      text.textContent = 'CHECKING...'
+
+      setTimeout(() => {
+        if (navigator.onLine) {
+          window.location.replace('/')
+        } else {
+          icon.style.animation = ''
+          text.textContent = 'STILL OFFLINE'
+          btn.style.background = 'rgba(255,107,53,0.3)'
+          setTimeout(() => {
+            text.textContent = 'TRY AGAIN'
+            btn.style.background = ''
+            retrying = false
+          }, 2000)
+        }
+      }, 1200)
+    }
+
+    // Auto-redirect when connection returns
+    window.addEventListener('online', () => {
+      setTimeout(() => window.location.replace('/'), 1500)
+    })
+  </script>
+</body>
+</html>

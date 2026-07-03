@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Agent skills installed via the `skills` CLI (npx skills add ...).
+# These are external tool packs that run with full agent permissions —
+# they are not part of the Party Night product and should not be committed.
+.agents/
+agent/
+skills-lock.json
+
+# Local editor / tooling config (machine-specific)
+.claude/
+.vscode/
+.idea/
+
+# Environment / secrets
+.env
+.env.*
+*.local
+
+# OS cruft
+.DS_Store
+Thumbs.db
